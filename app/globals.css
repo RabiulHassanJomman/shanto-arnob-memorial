@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: #f5f4f1;
+    --ink: #232221;
+    --muted: #6e6b66;
+    --muted-light: #9c9892;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Keyboard focus is marked in ink — there is no accent hue to spend here. */
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(35, 34, 33, 0.14);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  /* Section shell: fixed 1120px grid, generous vertical breath. */
+  .shell {
+    @apply mx-auto w-full max-w-container px-gutter;
+  }
+
+  /* Polished border + the softest possible lift (see DESIGN.md > Elevation). */
+  .tribute-card {
+    @apply rounded-lg border border-hairline bg-paper-raised shadow-tribute;
+  }
+
+  .label-caps {
+    @apply font-body text-label-caps uppercase tracking-[0.1em];
+  }
+
+  /* Minimalist field: bottom rule only, muted -> ink on focus. */
+  .field-underline {
+    @apply w-full border-0 border-b border-hairline bg-transparent px-0 py-2.5
+           font-body text-body-md text-ink placeholder:text-muted-light
+           transition-colors duration-200
+           focus:border-ink focus:outline-none focus:ring-0;
+  }
+
+
+}
+
+@layer utilities {
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Fades the thumbnail ribbon out at its right edge instead of clipping it. */
+  .fade-edge-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 16px,
+      #000 calc(100% - 40px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 16px,
+      #000 calc(100% - 40px),
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
