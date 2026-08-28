@@ -101,7 +101,7 @@ was decoration pretending to be meaning.
 a photograph needs a dark veil and light text regardless of the page's theme.
 Those two tokens deliberately do not follow the palette.
 
-**The gallery advances every 6s**, but pauses on hover, on keyboard focus, when
+**The gallery advances every 5s**, but pauses on hover, on keyboard focus, when
 the tab is hidden, and for as long as a video is actually being watched. An
 untouched video is passed by like a photograph — otherwise the gallery reached
 it and stopped forever, waiting for an `ended` event that never came.

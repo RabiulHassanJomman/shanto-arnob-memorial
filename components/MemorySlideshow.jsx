@@ -12,7 +12,7 @@ import {
   PlayCircle,
 } from "lucide-react";
 
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 5000;
 /** Combined drag distance + flick velocity needed to change slide. */
 const SWIPE_THRESHOLD = 70;
 const easeOut = [0.22, 1, 0.36, 1];
